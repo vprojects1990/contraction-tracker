@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Contraction Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Progressive Web App (PWA) for timing and tracking contractions during labour. Helps monitor patterns, distinguish between Braxton Hicks and real labour, and communicate with medical personnel.
 
-Currently, two official plugins are available:
+**Status:** Phase 1 Complete (Timer MVP)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features (Current)
 
-## React Compiler
+- **Timer** - Single-tap start/stop for timing contractions
+- **Severity Recording** - Mild/Moderate/Intense/Skip options after each contraction
+- **Persistence** - Data saved to localStorage with validation
+- **Theme Support** - System/Light/Dark modes
+- **Accessibility** - ARIA labels, keyboard navigation, screen reader support
+- **Security** - Content Security Policy headers configured
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Planned Features
 
-## Expanding the ESLint configuration
+- History view with chart and list
+- 5-1-1 pattern detection alerts
+- PDF and CSV export
+- Emergency contact alerts (SMS/WhatsApp)
+- PWA (installable, offline support)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+# Install dependencies
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Development server
+npm run dev
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Type check
+npx tsc --noEmit
+
+# Lint
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── common/           # Button, Modal, Badge
+│   ├── SeverityPicker/   # Post-contraction severity selection
+│   └── Timer/            # TimerButton, TimerDisplay, LastContractionSummary
+├── contexts/
+│   ├── ContractionsContext.tsx  # Contraction CRUD operations
+│   ├── SettingsContext.tsx      # Theme and preferences
+│   └── TimerContext.tsx         # Timer state (10Hz updates)
+├── hooks/
+│   └── useVibration.ts   # Haptic feedback wrapper
+├── screens/
+│   └── TimerScreen.tsx   # Main timer interface
+├── types/
+│   └── index.ts          # TypeScript interfaces
+├── utils/
+│   ├── helpers.ts        # Formatting utilities
+│   └── storage.ts        # localStorage wrapper with validation
+├── App.tsx               # Root component with providers
+└── main.tsx              # Entry point
+```
+
+## Tech Stack
+
+- React 19 + TypeScript
+- Vite 7
+- Tailwind CSS 4
+- localStorage for persistence
+
+## Documentation
+
+- [Design Document](../docs/plans/2026-01-27-contraction-tracker-design.md)
+- [Implementation Plan](../docs/plans/2026-01-27-contraction-tracker-implementation-plan.md)
+
+## Privacy
+
+All data is stored locally on your device. No data is sent to any server.
