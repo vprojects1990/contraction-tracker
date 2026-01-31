@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-severity-mild: #a3b18a;
   --color-severity-moderate: #dda15e;
