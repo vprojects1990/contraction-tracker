@@ -16,9 +16,9 @@ export function Button({
   const baseStyles = 'font-medium rounded-full transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800',
-    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200',
-    danger: 'bg-red-600 text-white hover:bg-red-700',
+    primary: 'bg-amber-700 text-white hover:bg-amber-800 active:bg-amber-900',
+    secondary: 'bg-stone-200 text-stone-800 hover:bg-stone-300 dark:bg-stone-700 dark:text-stone-200',
+    danger: 'bg-rose-600 text-white hover:bg-rose-700',
   };
 
   const sizes = {

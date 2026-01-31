@@ -30,8 +30,8 @@ export function TimerButton({ onStop }: TimerButtonProps) {
       className={`w-48 h-48 rounded-full text-3xl font-bold shadow-lg transition-all
         active:scale-95 select-none touch-manipulation
         ${isActive
-          ? 'bg-red-500 hover:bg-red-600 text-white'
-          : 'bg-blue-600 hover:bg-blue-700 text-white'
+          ? 'bg-rose-600 hover:bg-rose-700 text-white'
+          : 'bg-amber-700 hover:bg-amber-800 text-white'
         }`}
       style={{
         animation: isActive ? 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' : 'none',

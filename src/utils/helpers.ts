@@ -51,6 +51,6 @@ export function getSeverityColor(severity: Severity): string {
     case 1: return 'bg-severity-mild';
     case 2: return 'bg-severity-moderate';
     case 3: return 'bg-severity-intense';
-    default: return 'bg-gray-400';
+    default: return 'bg-stone-400';
   }
 }

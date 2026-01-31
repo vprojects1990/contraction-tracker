@@ -23,7 +23,7 @@ export function SeverityPicker({ isOpen, onSelect }: SeverityPickerProps) {
 
   return (
     <Modal isOpen={isOpen} onClose={() => handleSelect(null)} aria-labelledby="severity-picker-title">
-      <h2 id="severity-picker-title" className="text-xl font-semibold text-center mb-6 dark:text-white">
+      <h2 id="severity-picker-title" className="text-xl font-semibold text-center mb-6 dark:text-stone-100">
         How intense was it?
       </h2>
 
@@ -43,8 +43,8 @@ export function SeverityPicker({ isOpen, onSelect }: SeverityPickerProps) {
         <button
           onClick={() => handleSelect(null)}
           aria-label="Skip rating"
-          className="w-full py-3 rounded-xl text-gray-500 dark:text-gray-400
-            font-medium text-base hover:bg-gray-100 dark:hover:bg-gray-700 transition-all"
+          className="w-full py-3 rounded-xl text-stone-500 dark:text-stone-400
+            font-medium text-base hover:bg-stone-100 dark:hover:bg-stone-700 transition-all"
         >
           Skip
         </button>

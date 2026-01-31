@@ -44,7 +44,7 @@ export function Modal({ isOpen, onClose, children, 'aria-labelledby': ariaLabell
       aria-labelledby={ariaLabelledBy}
     >
       <div
-        className="bg-white dark:bg-gray-800 rounded-2xl p-6 m-4 max-w-sm w-full shadow-xl"
+        className="bg-stone-50 dark:bg-stone-700 rounded-2xl p-6 m-4 max-w-sm w-full shadow-xl"
         onClick={e => e.stopPropagation()}
       >
         {children}

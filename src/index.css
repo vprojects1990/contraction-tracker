@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-severity-mild: #22c55e;
-  --color-severity-moderate: #eab308;
-  --color-severity-intense: #ef4444;
+  --color-severity-mild: #a3b18a;
+  --color-severity-moderate: #dda15e;
+  --color-severity-intense: #bc6c25;
 }
 
 html, body, #root {

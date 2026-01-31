@@ -28,7 +28,7 @@ export function TimerScreen() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 bg-white dark:bg-gray-900">
+    <div className="flex flex-col items-center justify-center p-6 pb-20 bg-stone-50 dark:bg-stone-800" style={{ minHeight: 'calc(100vh - 60px)' }}>
       <TimerDisplay />
 
       <div className="my-12">
